@@ -178,24 +178,33 @@ body {
 }
 
 /* 상자 안쪽에서 나오는 빛 */
+/* 선물상자 주변의 황금빛 */
+.gift {
+    isolation: isolate;
+}
+
 .gift::after {
     content: "";
     position: absolute;
-    width: 260px;
-    height: 260px;
-    left: -35px;
-    bottom: -30px;
-    border-radius: 50%;
+    width: 300px;
+    height: 300px;
+    left: -55px;
+    bottom: -75px;
+
     background: radial-gradient(
         circle,
-        #fffbd5 0%,
-        #fff1a8 20%,
-        #ffe77a55 45%,
+        rgba(255, 255, 210, 1) 0%,
+        rgba(255, 224, 100, .85) 20%,
+        rgba(255, 195, 60, .35) 45%,
         transparent 70%
     );
+
+    border-radius: 50%;
     opacity: 0;
-    pointer-events: none;
+    transform: scale(.3);
+    filter: blur(12px);
     z-index: -1;
+    pointer-events: none;
 }
 
 .open .gift::after {
@@ -203,10 +212,25 @@ body {
 }
 
 @keyframes lightGlow {
-    0% { opacity: 0; transform: scale(.3); }
-    25% { opacity: .8; transform: scale(.8); }
-    65% { opacity: 1; transform: scale(1.2); }
-    100% { opacity: .95; transform: scale(1.4); }
+    0% {
+        opacity: 0;
+        transform: scale(.3);
+    }
+
+    30% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+
+    100% {
+        opacity: .9;
+        transform: scale(1.5);
+    }
 }
 
 /* 상자 발광 */
