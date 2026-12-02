@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Christmas Gift 🎁</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100%;
+    min-height: 100dvh;
+    overflow: hidden;
+    font-family: "Arial", sans-serif;
+    background: repeating-linear-gradient(
+        135deg,
+        #cce8c4 0%,
+        #cce8c4 12%,
+        #ffffff 12%,
+        #ffffff 24%,
+        #f2c6c6 24%,
+        #f2c6c6 36%,
+        #ffffff 36%,
+        #ffffff 48%
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #34543c;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    height: 100dvh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.header {
+    position: absolute;
+    top: 12%;
+    text-align: center;
+    width: 100%;
+    padding: 0 15px;
+}
+
+.header h1 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    color: #b8323c;
+    margin-bottom: 22px;
+}
+
+.header p {
+    font-size: 19px;
+    font-weight: bold;
+    color: #34543c;
+}
+
+.subtitle {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #657b65;
+}
+
+.stage {
+    position: relative;
+    width: 270px;
+    height: 300px;
+    margin-top: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    touch-action: pan-y;
+}
+
+.gift {
+    position: absolute;
+    bottom: 20px;
+    width: 190px;
+    height: 155px;
+    cursor: grab;
+    z-index: 3;
+}
+
+.box-body {
+    position: absolute;
+    bottom: 0;
+    width: 190px;
+    height: 135px;
+    background: linear-gradient(120deg, #c93443, #a91f31);
+    border-radius: 5px 5px 12px 12px;
+    box-shadow: 0 15px 25px #573b3b44;
+}
+
+.box-body::before {
+    content: "";
+    position: absolute;
+    width: 32px;
+    height: 100%;
+    left: 79px;
+    background: #f7df9a;
+}
+
+.box-body::after {
+    content: "";
+    position: absolute;
+    height: 17px;
+    width: 100%;
+    top: 0;
+    background: #e75a62;
+}
+
+.lid {
+    position: absolute;
+    top: -12px;
+    left: -10px;
+    width: 210px;
+    height: 35px;
+    background: linear-gradient(#e84d58, #bc2636);
+    border-radius: 6px;
+    z-index: 5;
+    transform-origin: 10% 100%;
+    transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
+}
+
+.lid::before {
+    content: "";
+    position: absolute;
+    left: 89px;
+    width: 32px;
+    height: 35px;
+    background: #f7df9a;
+}
+
+.bow {
+    position: absolute;
+    top: -48px;
+    left: 76px;
+    width: 40px;
+    height: 35px;
+    z-index: 6;
+}
+
+.bow::before,
+.bow::after {
+    content: "";
+    position: absolute;
+    width: 27px;
+    height: 23px;
+    border: 7px solid #f7df9a;
+    border-radius: 50% 50% 10% 50%;
+}
+
+.bow::before {
+    left: -14px;
+    transform: rotate(25deg);
+}
+
+.bow::after {
+    left: 13px;
+    transform: rotate(65deg);
+}
+
+.card {
+    position: absolute;
+    bottom: 45px;
+    left: 25px;
+    width: 220px;
+    height: 270px;
+    background: white;
+    border: 5px solid white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px #44444433;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(100px) scale(.7);
+    transition:
+        transform 1s cubic-bezier(.18,.85,.3,1.2),
+        opacity .5s;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff;
+}
+
+.open .lid {
+    transform: translateY(-85px) rotate(-28deg);
+}
+
+.open .bow {
+    opacity: 0;
+}
+
+.open .card {
+    opacity: 1;
+    transform: translateY(-175px) scale(1);
+    z-index: 7;
+}
+
+.instruction {
+    position: absolute;
+    bottom: 15%;
+    text-align: center;
+    width: 100%;
+    color: #49634c;
+    font-size: 15px;
+    font-weight: bold;
+    animation: float 1.5s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.open .instruction {
+    display: none;
+}
+
+.actions {
+    position: absolute;
+    bottom: 8%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .5s;
+    z-index: 10;
+}
+
+.open .actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 15px 28px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #b52f40;
+    color: white;
+    box-shadow: 0 5px 12px #0002;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.upload {
+    position: absolute;
+    bottom: 2%;
+    font-size: 11px;
+    color: #526b55;
+    opacity: .7;
+    z-index: 11;
+}
+
+.upload input {
+    max-width: 170px;
+    font-size: 11px;
+}
+
+.snow {
+    position: absolute;
+    top: -20px;
+    color: white;
+    font-size: 20px;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110dvh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container" id="container">
+
+    <div class="header">
+        <h1>Merry Christmas!</h1>
+        <p>이진우 님이 선물을 보내셨어요!</p>
+        <div class="subtitle">당신을 위한 특별한 크리스마스 선물</div>
+    </div>
+
+    <div class="stage" id="stage">
+        <div class="card">
+            <img id="giftImage" src="gift.jpg" alt="크리스마스 선물">
+        </div>
+
+        <div class="gift" id="gift">
+            <div class="box-body"></div>
+            <div class="lid"></div>
+            <div class="bow"></div>
+        </div>
+    </div>
+
+    <div class="instruction" id="instruction">
+        ↑ 선물상자를 위로 스와이프하세요 ↑
+    </div>
+
+    <div class="actions">
+        <button id="downloadBtn">🎁 선물 다운로드</button>
+        <div style="font-size:12px;color:#526b55">
+            Merry Christmas ❤️
+        </div>
+    </div>
+
+    <div class="upload">
+        이미지 미리보기 업로드:
+        <input type="file" id="uploadInput" accept="image/*">
+    </div>
+
+</div>
+
+<script>
+const container = document.getElementById("container");
+const gift = document.getElementById("gift");
+const stage = document.getElementById("stage");
+const uploadInput = document.getElementById("uploadInput");
+const giftImage = document.getElementById("giftImage");
+const downloadBtn = document.getElementById("downloadBtn");
+
+let opened = false;
+let startY = 0;
+
+function openGift() {
+    if (opened) return;
+
+    opened = true;
+    container.classList.add("open");
+}
+
+gift.addEventListener("pointerdown", (e) => {
+    startY = e.clientY;
+});
+
+gift.addEventListener("pointerup", (e) => {
+    const difference = startY - e.clientY;
+
+    if (difference > 25) {
+        openGift();
+    }
+});
+
+// 클릭으로도 열 수 있음
+gift.addEventListener("click", openGift);
+
+// 이미지 업로드 및 미리보기
+uploadInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+
+    if (file) {
+        const url = URL.createObjectURL(file);
+        giftImage.src = url;
+    }
+});
+
+// 다운로드
+downloadBtn.addEventListener("click", () => {
+    const link = document.createElement("a");
+    link.href = giftImage.src;
+    link.download = "Christmas_Gift.png";
+    link.click();
+});
+
+// 눈 내리는 효과
+for (let i = 0; i < 22; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "%";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    snow.style.animationDelay = (Math.random() * 8) + "s";
+    snow.style.opacity = Math.random() * 0.7 + 0.3;
+
+    container.appendChild(snow);
+}
+</script>
+</body>
+</html>
