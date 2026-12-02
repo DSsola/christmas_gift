@@ -3,106 +3,126 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Christmas Gift 🎁</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas!</title>
 
 <style>
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 body {
-    width: 100%;
-    min-height: 100dvh;
+    margin: 0;
+    min-height: 100vh;
     overflow: hidden;
-    font-family: Arial, sans-serif;
+    font-family: "Arial", sans-serif;
+    text-align: center;
     background: repeating-linear-gradient(
         135deg,
-        #cce8c4 0%,
-        #cce8c4 12%,
-        #ffffff 12%,
-        #ffffff 24%,
-        #f2c6c6 24%,
-        #f2c6c6 36%,
-        #ffffff 36%,
-        #ffffff 48%
+        #d9f0d4 0px,
+        #d9f0d4 35px,
+        #ffffff 35px,
+        #ffffff 70px,
+        #f5dada 70px,
+        #f5dada 105px,
+        #ffffff 105px,
+        #ffffff 140px
     );
+}
+
+header {
+    padding: 35px 12px 10px;
+    color: #b51f2b;
+}
+
+header h1 {
+    margin: 0 0 12px;
+    font-size: clamp(30px, 8vw, 48px);
+}
+
+header p {
+    margin: 0;
+    color: #385b3e;
+    font-size: 17px;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 420px;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #34543c;
-}
-
-.container {
-    width: 100%;
-    max-width: 430px;
-    height: 100dvh;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.header {
-    position: absolute;
-    top: 12%;
-    text-align: center;
-    width: 100%;
-    padding: 0 15px;
-}
-
-.header h1 {
-    font-family: Georgia, serif;
-    font-size: 35px;
-    color: #b8323c;
-    margin-bottom: 22px;
-}
-
-.header p {
-    font-size: 19px;
-    font-weight: bold;
-    color: #34543c;
-}
-
-.subtitle {
-    margin-top: 12px;
-    font-size: 13px;
-    color: #657b65;
-}
-
-.stage {
-    position: relative;
-    width: 270px;
-    height: 300px;
-    margin-top: 80px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    touch-action: pan-y;
 }
 
 .gift {
-    position: absolute;
-    bottom: 20px;
-    width: 190px;
-    height: 155px;
-    cursor: grab;
-    z-index: 3;
+    position: relative;
+    width: 220px;
+    height: 190px;
+    margin-top: 35px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+    isolation: isolate;
 }
 
+/* 상자 뒤에서 퍼지는 빛 */
+.glow {
+    position: absolute;
+    z-index: 0;
+    width: 340px;
+    height: 340px;
+    left: 50%;
+    bottom: -75px;
+    transform: translateX(-50%) scale(0.25);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255,255,220,1) 0%,
+        rgba(255,220,100,0.8) 25%,
+        rgba(255,190,60,0.35) 50%,
+        transparent 72%
+    );
+    filter: blur(15px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gift.open .glow {
+    animation: lightGlow 3s ease-out forwards;
+}
+
+@keyframes lightGlow {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.25);
+    }
+    25% {
+        opacity: 1;
+        transform: translateX(-50%) scale(0.9);
+    }
+    70% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.2);
+    }
+    100% {
+        opacity: 0.9;
+        transform: translateX(-50%) scale(1.35);
+    }
+}
+
+/* 상자 본체 */
 .box-body {
     position: absolute;
-    bottom: 0;
-    width: 190px;
+    z-index: 1;
+    width: 220px;
     height: 135px;
-    background: linear-gradient(120deg, #c93443, #a91f31);
+    bottom: 0;
+    left: 0;
+    background: #c92535;
     border-radius: 5px 5px 12px 12px;
-    box-shadow: 0 15px 25px #573b3b44;
-    transition: filter .5s;
+    box-shadow: 0 12px 20px rgba(0,0,0,0.2);
 }
 
 .box-body::before {
@@ -110,406 +130,339 @@ body {
     position: absolute;
     width: 32px;
     height: 100%;
-    left: 79px;
-    background: #f7df9a;
+    left: 94px;
+    background: #f4d77c;
 }
 
 .box-body::after {
     content: "";
     position: absolute;
-    height: 17px;
     width: 100%;
+    height: 18px;
     top: 0;
-    background: #e75a62;
+    background: rgba(0,0,0,0.08);
+}
+
+.gift.open .box-body {
+    animation: boxGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes boxGlow {
+    from {
+        box-shadow: 0 0 15px #ffe99c, 0 12px 20px rgba(0,0,0,0.2);
+    }
+    to {
+        box-shadow: 0 0 55px #fff1a8, 0 12px 20px rgba(0,0,0,0.2);
+    }
 }
 
 /* 뚜껑 */
 .lid {
     position: absolute;
-    top: -12px;
+    z-index: 4;
+    width: 240px;
+    height: 42px;
     left: -10px;
-    width: 210px;
-    height: 35px;
-    background: linear-gradient(#e84d58, #bc2636);
-    border-radius: 6px;
-    z-index: 5;
-    transform-origin: 10% 100%;
-    transition: transform .8s cubic-bezier(.2,.8,.2,1);
+    bottom: 125px;
+    background: #a91829;
+    border-radius: 7px;
+    transition: transform 1s ease;
+    transform-origin: left bottom;
 }
 
 .lid::before {
     content: "";
     position: absolute;
-    left: 89px;
     width: 32px;
-    height: 35px;
-    background: #f7df9a;
+    height: 100%;
+    left: 104px;
+    background: #f4d77c;
+}
+
+.gift.open .lid {
+    transform: translateY(-75px) rotate(-18deg);
 }
 
 /* 리본 */
 .bow {
     position: absolute;
-    top: -48px;
-    left: 76px;
-    width: 40px;
+    z-index: 5;
+    width: 75px;
     height: 35px;
-    z-index: 6;
-    transition: opacity .4s;
+    left: 72px;
+    bottom: 160px;
 }
 
 .bow::before,
 .bow::after {
     content: "";
     position: absolute;
-    width: 27px;
-    height: 23px;
-    border: 7px solid #f7df9a;
-    border-radius: 50% 50% 10% 50%;
+    width: 40px;
+    height: 27px;
+    border: 9px solid #f4d77c;
+    border-radius: 50% 50% 0 50%;
 }
 
 .bow::before {
-    left: -14px;
+    left: 0;
     transform: rotate(25deg);
 }
 
 .bow::after {
-    left: 13px;
-    transform: rotate(65deg);
+    right: 0;
+    transform: scaleX(-1) rotate(25deg);
 }
 
-/* 상자 안쪽에서 나오는 빛 */
-/* 선물상자 주변의 황금빛 */
-.gift {
-    isolation: isolate;
-}
-
-.gift::after {
-    content: "";
+/* 누르는 진행도 */
+.progress-wrap {
     position: absolute;
-    width: 300px;
-    height: 300px;
-    left: -55px;
-    bottom: -75px;
-
-    background: radial-gradient(
-        circle,
-        rgba(255, 255, 210, 1) 0%,
-        rgba(255, 224, 100, .85) 20%,
-        rgba(255, 195, 60, .35) 45%,
-        transparent 70%
-    );
-
-    border-radius: 50%;
-    opacity: 0;
-    transform: scale(.3);
-    filter: blur(12px);
-    z-index: -1;
-    pointer-events: none;
+    z-index: 8;
+    width: 220px;
+    height: 8px;
+    left: 0;
+    bottom: -28px;
+    background: rgba(80,80,80,0.2);
+    border-radius: 20px;
+    overflow: hidden;
 }
 
-.open .gift::after {
-    animation: lightGlow 3s ease-in-out forwards;
+.progress {
+    width: 0%;
+    height: 100%;
+    background: #f0b936;
+    border-radius: 20px;
 }
 
-@keyframes lightGlow {
-    0% {
-        opacity: 0;
-        transform: scale(.3);
-    }
-
-    30% {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    70% {
-        opacity: 1;
-        transform: scale(1.3);
-    }
-
-    100% {
-        opacity: .9;
-        transform: scale(1.5);
-    }
+.hint {
+    position: absolute;
+    width: 280px;
+    left: 50%;
+    bottom: -65px;
+    transform: translateX(-50%);
+    color: #8d2730;
+    font-size: 15px;
+    font-weight: bold;
 }
 
-/* 상자 발광 */
-.open .box-body {
-    animation: giftGlow .8s ease-in-out infinite alternate;
-}
-
-@keyframes giftGlow {
-    from {
-        box-shadow:
-            0 0 15px #fff4b0,
-            0 0 30px #ffe17a;
-        filter: brightness(1);
-    }
-    to {
-        box-shadow:
-            0 0 35px #fff4b0,
-            0 0 75px #ffdc55,
-            0 0 110px #fff1a8;
-        filter: brightness(1.5);
-    }
-}
-
-/* 선물 카드 */
+/* 이미지 카드 */
 .card {
     position: absolute;
-    bottom: 45px;
-    left: 25px;
-    width: 220px;
-    height: 270px;
+    z-index: 6;
+    width: min(270px, 75vw);
+    padding: 10px;
     background: white;
-    border: 5px solid white;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 12px 30px #44444433;
-    z-index: 2;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    left: 50%;
+    bottom: 30px;
+    transform: translate(-50%, 160px) scale(0.7);
     opacity: 0;
-    transform: translateY(100px) scale(.7);
-    transition:
-        transform 1s cubic-bezier(.18,.85,.3,1.2),
-        opacity .5s;
+    pointer-events: none;
 }
 
 .card img {
+    display: block;
     width: 100%;
-    height: 100%;
+    max-height: 260px;
     object-fit: contain;
-    background: #fff;
+    border-radius: 6px;
 }
 
-/* 뚜껑 열기 */
-.open .lid {
-    transform: translateY(-85px) rotate(-28deg);
-}
-
-.open .bow {
-    opacity: 0;
-}
-
-/* 3초 후 카드 등장 */
-.reveal .card {
-    opacity: 1;
-    transform: translateY(-175px) scale(1);
-    z-index: 7;
-}
-
-/* 안내문 */
-.instruction {
-    position: absolute;
-    bottom: 15%;
-    text-align: center;
-    width: 100%;
-    color: #49634c;
-    font-size: 15px;
-    font-weight: bold;
-    animation: float 1.5s infinite ease-in-out;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-}
-
-.open .instruction {
-    display: none;
-}
-
-/* 다운로드 버튼 */
-.actions {
-    position: absolute;
-    bottom: 8%;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    align-items: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .5s;
-    z-index: 10;
-}
-
-.reveal .actions {
-    opacity: 1;
+.gift.reveal .card {
+    animation: cardRise 1.2s cubic-bezier(.2,.8,.2,1) forwards;
     pointer-events: auto;
 }
 
-button {
-    border: none;
-    border-radius: 30px;
-    padding: 15px 28px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    background: #b52f40;
+@keyframes cardRise {
+    to {
+        transform: translate(-50%, -100px) scale(1);
+        opacity: 1;
+    }
+}
+
+.download {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
     color: white;
-    box-shadow: 0 5px 12px #0002;
-}
-
-button:active {
-    transform: scale(.96);
-}
-
-/* 이미지 업로드 */
-.upload {
-    position: absolute;
-    bottom: 2%;
-    font-size: 11px;
-    color: #526b55;
-    opacity: .7;
-    z-index: 11;
-}
-
-.upload input {
-    max-width: 170px;
-    font-size: 11px;
+    background: #b51f2b;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 /* 눈 */
 .snow {
-    position: absolute;
-    top: -20px;
+    position: fixed;
+    top: -15px;
     color: white;
-    font-size: 20px;
     pointer-events: none;
-    animation: snowfall linear infinite;
+    z-index: 10;
+    animation: fall linear forwards;
+    text-shadow: 0 0 4px #aaa;
 }
 
-@keyframes snowfall {
+@keyframes fall {
     to {
-        transform: translateY(110dvh) rotate(360deg);
+        transform: translateY(110vh) translateX(30px);
+    }
+}
+
+@media (max-width: 500px) {
+    header {
+        padding-top: 45px;
+    }
+
+    .scene {
+        height: 390px;
     }
 }
 </style>
 </head>
 
 <body>
-<div class="container" id="container">
 
-    <div class="header">
-        <h1>Merry Christmas!</h1>
-        <p>이진우 님이 선물을 보내셨어요!</p>
-        <div class="subtitle">당신을 위한 특별한 크리스마스 선물</div>
-    </div>
+<header>
+    <h1>Merry Christmas!</h1>
+    <p>이진우 님이 선물을 보내셨어요!</p>
+</header>
 
-    <div class="stage" id="stage">
+<div class="scene">
+    <div class="gift" id="gift">
+
+        <div class="glow"></div>
 
         <div class="card">
             <img id="giftImage" src="gift.jpg" alt="크리스마스 선물">
+            <a class="download" href="gift.jpg" download="christmas_gift.jpg">
+                선물 다운로드
+            </a>
         </div>
 
-        <div class="gift" id="gift">
-            <div class="box-body"></div>
-            <div class="lid"></div>
-            <div class="bow"></div>
+        <div class="box-body"></div>
+        <div class="lid"></div>
+        <div class="bow"></div>
+
+        <div class="progress-wrap">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="hint" id="hint">
+            선물 상자를 3초 동안 꾹 눌러보세요!
         </div>
 
     </div>
-
-    <div class="instruction">
-        ↑ 선물상자를 위로 스와이프하세요 ↑
-    </div>
-
-    <div class="actions">
-        <button id="downloadBtn">🎁 선물 다운로드</button>
-        <div style="font-size:12px;color:#526b55">
-            Merry Christmas ❤️
-        </div>
-    </div>
-
-    <div class="upload">
-        이미지 미리보기 업로드:
-        <input type="file" id="uploadInput" accept="image/*">
-    </div>
-
 </div>
 
 <script>
-const container = document.getElementById("container");
 const gift = document.getElementById("gift");
-const uploadInput = document.getElementById("uploadInput");
-const giftImage = document.getElementById("giftImage");
-const downloadBtn = document.getElementById("downloadBtn");
+const progress = document.getElementById("progress");
+const hint = document.getElementById("hint");
 
+let pressTimer = null;
+let startTime = 0;
 let opened = false;
-let startY = 0;
-let imageURL = null;
+let holding = false;
 
-// 선물 열기
+const HOLD_DURATION = 3000;
+
+function startHold(event) {
+    if (opened || holding) return;
+
+    event.preventDefault();
+
+    holding = true;
+    startTime = Date.now();
+
+    hint.textContent = "계속 누르고 있어요...";
+
+    function updateProgress() {
+        if (!holding || opened) return;
+
+        const elapsed = Date.now() - startTime;
+        const amount = Math.min(elapsed / HOLD_DURATION * 100, 100);
+
+        progress.style.width = amount + "%";
+
+        if (elapsed >= HOLD_DURATION) {
+            stopHold(false);
+            openGift();
+            return;
+        }
+
+        pressTimer = requestAnimationFrame(updateProgress);
+    }
+
+    pressTimer = requestAnimationFrame(updateProgress);
+}
+
+function stopHold(reset = true) {
+    holding = false;
+
+    if (pressTimer !== null) {
+        cancelAnimationFrame(pressTimer);
+        pressTimer = null;
+    }
+
+    if (reset && !opened) {
+        progress.style.width = "0%";
+        hint.textContent = "선물 상자를 3초 동안 꾹 눌러보세요!";
+    }
+}
+
 function openGift() {
     if (opened) return;
 
     opened = true;
+    holding = false;
 
-    // 뚜껑 열기 + 빛 효과 시작
-    container.classList.add("open");
+    progress.style.width = "100%";
+    progress.parentElement.style.opacity = "0";
+    hint.textContent = "선물이 열리고 있어요!";
 
-    // 3초 후 선물 등장
+    gift.classList.add("open");
+
+    // 빛이 퍼지는 3초를 기다린 뒤 이미지 등장
     setTimeout(() => {
-        container.classList.add("reveal");
+        gift.classList.add("reveal");
+        hint.textContent = "Merry Christmas!";
     }, 3000);
 }
 
-// 스와이프
-gift.addEventListener("pointerdown", (e) => {
-    startY = e.clientY;
+gift.addEventListener("pointerdown", startHold);
+
+gift.addEventListener("pointerup", () => {
+    if (!opened) stopHold();
 });
 
-gift.addEventListener("pointerup", (e) => {
-    const difference = startY - e.clientY;
-
-    if (difference > 25) {
-        openGift();
-    }
+gift.addEventListener("pointerleave", () => {
+    if (!opened) stopHold();
 });
 
-// 클릭으로도 열기
-gift.addEventListener("click", openGift);
-
-// 이미지 업로드
-uploadInput.addEventListener("change", (e) => {
-    const file = e.target.files[0];
-
-    if (!file) return;
-
-    if (imageURL) {
-        URL.revokeObjectURL(imageURL);
-    }
-
-    imageURL = URL.createObjectURL(file);
-    giftImage.src = imageURL;
-});
-
-// 이미지 다운로드
-downloadBtn.addEventListener("click", () => {
-    const link = document.createElement("a");
-
-    link.href = giftImage.src;
-    link.download = "Christmas_Gift" +
-        (uploadInput.files[0]?.name.match(/\.[^.]+$/)?.[0] || ".jpg");
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+gift.addEventListener("pointercancel", () => {
+    if (!opened) stopHold();
 });
 
 // 눈 내리기
-for (let i = 0; i < 22; i++) {
+function createSnow() {
     const snow = document.createElement("div");
-
     snow.className = "snow";
     snow.textContent = "❄";
 
-    snow.style.left = Math.random() * 100 + "%";
-    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
-    snow.style.animationDelay = (Math.random() * 8) + "s";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 12 + 10) + "px";
     snow.style.opacity = Math.random() * 0.7 + 0.3;
 
-    container.appendChild(snow);
+    const duration = Math.random() * 4 + 4;
+    snow.style.animationDuration = duration + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), duration * 1000);
 }
+
+setInterval(createSnow, 180);
 </script>
+
 </body>
 </html>
